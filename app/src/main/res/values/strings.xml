@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Kestrel</string>
+    <string name="nav_browser">Browser</string>
+    <string name="nav_progress">Progress</string>
+    <string name="nav_finished">Library</string>
+    <string name="nav_shield">Shield</string>
+    <string name="search_or_type_url">Search or enter URL…</string>
+    <string name="detected_videos_title">Detected Videos</string>
+    <string name="adblock_active">Ad Shield Active</string>
+    <string name="adblock_paused">Ad Shield Paused</string>
+    <string name="download_now">Download</string>
+    <string name="preview_video">Preview</string>
+    <string name="no_active_downloads">No active downloads</string>
+    <string name="no_finished_videos">Your offline library is empty</string>
+    <string name="paste_direct_url">Paste Video Link</string>
+    <string name="how_to_download">How to Download</string>
+</resources>
