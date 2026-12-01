@@ -152,7 +152,7 @@ app/src/main/java/com/example/
 ## Building from Source
 
 ### Prerequisites
-- **JDK 11+** (JDK 17 recommended; matches CI)
+- **JDK 21** (required by Robolectric SDK 36 unit tests; matches CI)
 - **Android Studio** or Android SDK (`compileSdk 36.1`, `minSdk 24`, `targetSdk 36`)
 
 ### Build & Test Commands
