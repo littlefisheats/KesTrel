@@ -12,27 +12,29 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF.svg?logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Privacy](https://img.shields.io/badge/Telemetry-Zero-0F766E.svg)](#privacy-permissions--drm-policy)
 
-[Features](#key-features) • [How It Works](#how-it-works) • [Installation](#installation) • [Architecture](#project-architecture) • [Build from Source](#building-from-source) • [Contributing](#contributing)
+[Demo](#demo--screenshots) • [Features](#key-features) • [How It Works](#how-it-works) • [Installation](#installation) • [Architecture](#project-architecture) • [Build from Source](#building-from-source) • [Contributing](#contributing)
 
 </div>
 
 ---
 
-<!--
 ## Demo & Screenshots
 
 <div align="center">
 
-<img src="docs/media/demo.gif" alt="Kestrel Demo — Browse, Auto-Detect Quality Picker, Fast Download" width="280" />
+<p><strong>Browse → Auto-Detect Quality Picker → 4x Multi-Threaded Download</strong><br /><sub>Captured on Android emulator using Kestrel's built-in <strong>Test Streams</strong> lab (<code>kestrel.local/lab</code>)</sub></p>
+
+<img src="docs/media/demo.gif" alt="Kestrel Demo — Browse, Auto-Detect Quality Picker, Fast Download" width="300" />
+
+<br /><br />
 
 | Browser & Quick Access | Auto-Detected Quality Picker | Multi-Threaded Downloads | OkHttp Ad & Script Shield |
 | :---: | :---: | :---: | :---: |
-| <img src="docs/media/01_browser.png" alt="Kestrel Browser" width="200" /> | <img src="docs/media/02_quality_picker.png" alt="Quality Picker Bottom Sheet" width="200" /> | <img src="docs/media/03_downloads.png" alt="Active Downloads" width="200" /> | <img src="docs/media/04_ad_shield.png" alt="OkHttp Ad Shield" width="200" /> |
+| <img src="docs/media/01_browser.png" alt="Kestrel Browser & Quick Access" width="190" /> | <img src="docs/media/02_quality_picker.png" alt="Auto-Detected Quality Picker Sheet" width="190" /> | <img src="docs/media/03_downloads.png" alt="4x Multi-Threaded HLS Download Progress" width="190" /> | <img src="docs/media/04_ad_shield.png" alt="OkHttp Ad Shield & Custom Rules" width="190" /> |
 
 </div>
 
 ---
--->
 
 ## Why Kestrel?
 
@@ -127,8 +129,9 @@ app/src/main/java/com/example/
 │   └── repository/                  # Reactive DownloadRepository
 └── ui/
     ├── MainViewModel.kt             # Unified browser, sniffer, shield & queue state
-    ├── screens/                     # BrowserScreen, ProgressScreen, FinishedScreen, ShieldScreen
-    ├── components/                  # WebBrowserView, QualityPickerSheet, VideoPlayerOverlay
+    ├── StreamVaultRoot.kt           # Adaptive NavigationBar / NavigationRail root scaffold
+    ├── screens/                     # BrowserScreen, ProgressScreen, FinishedScreen (Library), ShieldScreen
+    ├── components/                  # WebBrowserView, StreamPickerSheet, BrowserDialogs, VideoPlayerOverlay
     └── theme/                       # Material 3 Ocean-Teal / Coral theme & typography
 ```
 
@@ -149,7 +152,7 @@ app/src/main/java/com/example/
 
 ### Prerequisites
 - **JDK 11+**
-- **Android Studio** (or Android SDK with API 36 build tools)
+- **Android Studio** or Android SDK with **Platform `android-36.1`**, **Build-Tools `36.0.0`**, and **Gradle `9.3.1`** (`compileSdk 36.1`, `minSdk 24`, `targetSdk 36`)
 
 ### Build & Test Commands
 
@@ -158,6 +161,9 @@ app/src/main/java/com/example/
 git clone https://github.com/littlefisheats/KesTrel.git
 cd KesTrel
 
+# Point local.properties to your Android SDK and ensure debug.keystore is at the repo root
+echo "sdk.dir=/path/to/Android/Sdk" > local.properties
+
 # Build the debug APK
 gradle :app:assembleDebug
 
@@ -165,7 +171,9 @@ gradle :app:assembleDebug
 gradle :app:testDebugUnitTest --tests com.example.DownloadSchemaTest --tests com.example.AdBlockInterceptorTest
 ```
 
-> **Note:** If you open the repository in Android Studio with a Gradle Wrapper configured, you can also run `./gradlew :app:assembleDebug` and `./gradlew :app:testDebugUnitTest`.
+> **Notes:**
+> - `app/build.gradle.kts` signs `debug` builds with `debug.keystore` at the repository root — copy your local `~/.android/debug.keystore` there if building outside Android Studio.
+> - Only `gradle/wrapper/gradle-wrapper.properties` (`9.3.1`) is checked in; open in Android Studio, use a local Gradle `9.3.1` install, or generate a wrapper with `gradle wrapper`.
 
 ---
 
