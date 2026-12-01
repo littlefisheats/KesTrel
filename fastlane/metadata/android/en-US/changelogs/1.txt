@@ -1,0 +1,1 @@
+Initial open-source release featuring private WebView browsing, OkHttp Ad Shield, auto-detected MP4/HLS quality picker, 4-thread resumable downloads, native MP4 remuxing, and offline Media3 playback.

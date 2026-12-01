@@ -1,0 +1,13 @@
+Kestrel is a fast, private, open-source Android browser with built-in ad blocking, universal MP4/HLS stream detection, and multi-threaded resumable downloads.
+
+Features:
+* Built-in OkHttp Ad & Script Shield: Blocks known ad networks, analytics trackers, popup/popunder redirects, and third-party scripts before loading, with per-site allowlists and custom domain rules.
+* Universal Video Stream Sniffer: Detects MP4, HLS (.m3u8), DASH, WebM, MOV, MKV, and audio streams using request headers, DOM/JS hooks, and magic-byte probing.
+* Auto-Detected Quality Picker: Filter detected media by format, pick resolution (4K, 1080P, 720P, 480P, etc.), preview streams, and rename files before downloading.
+* 4x Multi-Threaded Downloader & Remuxer: Downloads direct videos with up to 4 concurrent HTTP Range streams and merges HLS segments into standard MP4 files using native Android MediaExtractor and MediaMuxer.
+* Saved Library & Offline Player: Play downloaded videos offline via Media3 ExoPlayer or export them to your device gallery via MediaStore.
+* Built-in Test Streams Lab: Includes kestrel.local/lab to test quality detection and download speeds out of the box.
+
+Privacy & DRM Policy:
+* 100% on-device with zero telemetry, analytics, crash reporting, or proprietary tracking SDKs.
+* Respects DRM (Widevine, FairPlay, SAMPLE-AES) and flags protected streams as unavailable rather than circumventing protections.

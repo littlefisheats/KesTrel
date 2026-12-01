@@ -18,8 +18,7 @@ Thank you for your interest in contributing to **Kestrel**!
    - Do not add DRM circumvention code.
 4. Run unit tests and verify a clean debug build before opening a Pull Request:
    ```bash
-   gradle :app:assembleDebug
-   gradle :app:testDebugUnitTest
+   ./gradlew :app:testDebugUnitTest :app:assembleDebug
    ```
 
 ## License

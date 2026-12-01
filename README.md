@@ -7,6 +7,7 @@
 **Fast, private, open-source Android browser with built-in ad-blocking, universal MP4/HLS stream detection, and multi-threaded resumable downloads.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0F766E.svg)](LICENSE)
+[![Android CI](https://github.com/littlefisheats/KesTrel/actions/workflows/ci.yml/badge.svg)](https://github.com/littlefisheats/KesTrel/actions/workflows/ci.yml)
 [![Latest Release](https://img.shields.io/github/v/release/littlefisheats/KesTrel?color=EA580C&label=Release)](https://github.com/littlefisheats/KesTrel/releases)
 [![Platform](https://img.shields.io/badge/Android-7.0%2B%20(API%2024)-3DDC84.svg?logo=android&logoColor=white)](https://github.com/littlefisheats/KesTrel)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF.svg?logo=kotlin&logoColor=white)](https://kotlinlang.org)
@@ -151,8 +152,8 @@ app/src/main/java/com/example/
 ## Building from Source
 
 ### Prerequisites
-- **JDK 11+**
-- **Android Studio** or Android SDK with **Platform `android-36.1`**, **Build-Tools `36.0.0`**, and **Gradle `9.3.1`** (`compileSdk 36.1`, `minSdk 24`, `targetSdk 36`)
+- **JDK 11+** (JDK 17 recommended; matches CI)
+- **Android Studio** or Android SDK (`compileSdk 36.1`, `minSdk 24`, `targetSdk 36`)
 
 ### Build & Test Commands
 
@@ -161,19 +162,17 @@ app/src/main/java/com/example/
 git clone https://github.com/littlefisheats/KesTrel.git
 cd KesTrel
 
-# Point local.properties to your Android SDK and ensure debug.keystore is at the repo root
+# Ensure ANDROID_HOME is set (or point local.properties to your Android SDK)
 echo "sdk.dir=/path/to/Android/Sdk" > local.properties
 
-# Build the debug APK
-gradle :app:assembleDebug
+# Run the JVM unit test suite (sniffer, ad-block interceptor, Room schema & models)
+./gradlew :app:testDebugUnitTest
 
-# Run the JVM unit test suite (Room schema, download models, OkHttp AdBlockInterceptor)
-gradle :app:testDebugUnitTest --tests com.example.DownloadSchemaTest --tests com.example.AdBlockInterceptorTest
+# Build the debug APK using the bundled Gradle Wrapper (9.3.1)
+./gradlew :app:assembleDebug
 ```
 
-> **Notes:**
-> - `app/build.gradle.kts` signs `debug` builds with `debug.keystore` at the repository root — copy your local `~/.android/debug.keystore` there if building outside Android Studio.
-> - Only `gradle/wrapper/gradle-wrapper.properties` (`9.3.1`) is checked in; open in Android Studio, use a local Gradle `9.3.1` install, or generate a wrapper with `gradle wrapper`.
+> **Note:** On a fresh clone, debug builds fall back automatically to Android's standard debug keystore (or use `debug.keystore` at the repo root if provided). Release APKs can be signed via `KEYSTORE_PATH`, `STORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD`.
 
 ---
 
@@ -198,7 +197,8 @@ Contributions, filter-list refinements, bug fixes, and site-compatibility report
 
 - **Site Not Working?** Open a [**Site Compatibility Report**](https://github.com/littlefisheats/KesTrel/issues/new?template=site_compatibility.md)
 - **Found a Bug?** File a [**Bug Report**](https://github.com/littlefisheats/KesTrel/issues/new?template=bug_report.md)
-- **Want to Submit Code?** Check out [**CONTRIBUTING.md**](CONTRIBUTING.md)
+- **Security Issue?** Review [**SECURITY.md**](SECURITY.md) for private disclosure steps
+- **Want to Submit Code?** Read [**CONTRIBUTING.md**](CONTRIBUTING.md), our [**Code of Conduct**](CODE_OF_CONDUCT.md), and [**CHANGELOG.md**](CHANGELOG.md)
 
 ---
 

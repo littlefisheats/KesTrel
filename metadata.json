@@ -2,5 +2,5 @@
   "name": "Kestrel",
   "description": "Open-source Android browser with built-in OkHttp ad & third-party script blocker, universal MP4/HLS video stream sniffer, parallel download manager, and offline Media3 player.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }
