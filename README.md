@@ -145,7 +145,7 @@ app/src/main/java/com/example/
 | **Networking** | OkHttp 4 (`AdBlockInterceptor` + shared `ConnectionPool`) |
 | **Persistence** | Room SQLite (KSP) + Jetpack Preferences DataStore |
 | **Media & Images** | AndroidX Media3 ExoPlayer (MP4 & HLS), `MediaExtractor`/`MediaMuxer`, Coil |
-| **Testing** | JUnit 4, Kotlinx Coroutines Test, JVM unit suites for Room schema & AdBlockInterceptor |
+| **Testing** | JUnit 4, Robolectric, Kotlinx Coroutines Test (Sniffer, AdBlockInterceptor & Room suites) |
 
 ---
 
